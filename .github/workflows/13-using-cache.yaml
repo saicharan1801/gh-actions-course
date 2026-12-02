@@ -7,6 +7,14 @@ on:
         description: Whether to execute cache step
         type: boolean
         default: true
+      node-version:
+        description: Node Version
+        type: choice
+        options:
+          - 20.x
+          - 24.x
+          - 26.x
+        default: 26.x
 
 jobs:
     build:
@@ -19,8 +27,10 @@ jobs:
               uses: actions/checkout@v7
             - name: setup node
               uses: actions/setup-node@v6
+              with:
+                node-version: ${{ inputs.node-version }}
             - name: Install Dependencies
-              run: npm-ci
+              run: npm ci
             - name: Testing
               run: npm run test
             - name: Building
