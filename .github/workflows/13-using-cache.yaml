@@ -1,0 +1,29 @@
+name: 13 - using caching
+
+on:
+  workflow_dispatch:
+    inputs:
+      use-cache:
+        description: Whether to execute cache step
+        type: boolean
+        default: true
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        defaults:
+          run:
+            working-directory: 13-caching/react-app
+        steps:
+            - name: Checkout Code
+              uses: actions/checkout@v7
+            - name: setup node
+              uses: actions/setup-node@v6
+            - name: Install Dependencies
+              run: npm-ci
+            - name: Testing
+              run: npm run test
+            - name: Building
+              run: npm run build
+            - name: Deploying to non-prod
+              run: echo "Deploying into non production"
