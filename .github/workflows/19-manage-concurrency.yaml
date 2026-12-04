@@ -17,4 +17,4 @@ jobs:
             with:
               url: https://www.invalid-yhduuurrieneejjhr.com
               max_trails: 20
-              delay: 5
+              delay: 20
